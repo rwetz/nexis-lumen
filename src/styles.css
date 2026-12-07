@@ -1,0 +1,14 @@
+/* ╔══════════════════════════════════════╗
+ * ║  Ryan Wetzstein                      ║
+ * ║  Lumen                               ║
+ * ║  2026                                ║
+ * ╚══════════════════════════════════════╝
+ */
+
+/* The design system. It scans its own components (@source inside); your
+ * src/ is scanned automatically. Embedding a terminal or editor? Import
+ * globals.ide.css instead. */
+@import "@nexis/design/styles/globals.css";
+
+/* App-specific rules only below this line. Anything general belongs
+ * upstream in @nexis/design. */

@@ -1,0 +1,811 @@
+{
+  "Vivid": [
+    {
+      "name": "Sunset Gradient",
+      "colors": [
+        "#f7d038",
+        "#ea7317",
+        "#e8434f",
+        "#c145c9",
+        "#6b3fc9"
+      ]
+    },
+    {
+      "name": "Aesthetic Neon",
+      "colors": [
+        "#ff8c00",
+        "#ffe08a",
+        "#ff2e88",
+        "#2929ff",
+        "#2ed330"
+      ]
+    },
+    {
+      "name": "RGB Rainbow",
+      "colors": [
+        "#ff0000",
+        "#ffa500",
+        "#ffff00",
+        "#00c400",
+        "#0033ff",
+        "#9400d3"
+      ]
+    },
+    {
+      "name": "Fluid Vivid Red",
+      "colors": [
+        "#e8100c",
+        "#ff8c00",
+        "#ffd500",
+        "#2b46d9",
+        "#8fbe00"
+      ]
+    },
+    {
+      "name": "Electric Shock",
+      "colors": [
+        "#7dfdfe",
+        "#1e6fd9",
+        "#3b3c40",
+        "#e8c547",
+        "#f25c05"
+      ]
+    },
+    {
+      "name": "Flash Light",
+      "colors": [
+        "#ff1e1e",
+        "#fff23a",
+        "#fdf5d4",
+        "#20c4f4",
+        "#2242f2"
+      ]
+    },
+    {
+      "name": "Cool And Happy",
+      "colors": [
+        "#ff00e0",
+        "#a800ff",
+        "#0066ff",
+        "#00d92e",
+        "#a4f716"
+      ]
+    },
+    {
+      "name": "Neon Street",
+      "colors": [
+        "#ff0037",
+        "#39ff14",
+        "#f4fded",
+        "#00d4ff",
+        "#1826f0"
+      ]
+    },
+    {
+      "name": "70s Bright",
+      "colors": [
+        "#0aa147",
+        "#e33125",
+        "#f8cf47",
+        "#199fd8",
+        "#e755b4"
+      ]
+    },
+    {
+      "name": "Ultra Bright",
+      "colors": [
+        "#66f6ff",
+        "#1f30ff",
+        "#ff00ff",
+        "#ffee00"
+      ]
+    },
+    {
+      "name": "Full Rainbow",
+      "colors": [
+        "#e40303",
+        "#ff8c00",
+        "#ffed00",
+        "#008026",
+        "#24408e",
+        "#732982"
+      ]
+    },
+    {
+      "name": "Contrast Orange",
+      "colors": [
+        "#2b2d64",
+        "#ffb45c",
+        "#ff7112",
+        "#f24405",
+        "#33b533"
+      ]
+    },
+    {
+      "name": "Candy Shop",
+      "colors": [
+        "#ff4da6",
+        "#ff9de2",
+        "#7af5ff",
+        "#ffe156",
+        "#9b5de5"
+      ]
+    },
+    {
+      "name": "Miami Heat",
+      "colors": [
+        "#ff0f7b",
+        "#f89b29",
+        "#00d4ff",
+        "#7209b7"
+      ]
+    },
+    {
+      "name": "Prism Burst",
+      "colors": [
+        "#ff206e",
+        "#fbff12",
+        "#41ead4",
+        "#ffffff",
+        "#0c0f0a"
+      ]
+    }
+  ],
+  "Pastel": [
+    {
+      "name": "Dream Of Spring",
+      "colors": [
+        "#279367",
+        "#a3d651",
+        "#f7f6c5",
+        "#f8a1cc",
+        "#6698d1"
+      ]
+    },
+    {
+      "name": "Cotton Candy",
+      "colors": [
+        "#ffd1dc",
+        "#ffe4e1",
+        "#e0bbe4",
+        "#c7ceea",
+        "#b5ead7"
+      ]
+    },
+    {
+      "name": "Peach Sorbet",
+      "colors": [
+        "#ffdab9",
+        "#ffb7a1",
+        "#ffc4d6",
+        "#fdf1cd",
+        "#c9e4de"
+      ]
+    },
+    {
+      "name": "Soft Lilac",
+      "colors": [
+        "#e6e6fa",
+        "#d8bfd8",
+        "#c3aed6",
+        "#f6dfeb",
+        "#a4c8e1"
+      ]
+    },
+    {
+      "name": "Mint Milk",
+      "colors": [
+        "#d4f0dc",
+        "#aee1cd",
+        "#f9f9e0",
+        "#cfe8ef",
+        "#e8d9f0"
+      ]
+    },
+    {
+      "name": "Sunrise Haze",
+      "colors": [
+        "#fef3e2",
+        "#fbd1a2",
+        "#f8b195",
+        "#f5cac3",
+        "#cdeac0"
+      ]
+    },
+    {
+      "name": "Lavender Field",
+      "colors": [
+        "#e7d8f5",
+        "#cdb4db",
+        "#ffc8dd",
+        "#bde0fe",
+        "#a2d2ff"
+      ]
+    },
+    {
+      "name": "Sea Glass",
+      "colors": [
+        "#d0f4de",
+        "#a9def9",
+        "#e4c1f9",
+        "#fcf6bd",
+        "#ff99c8"
+      ]
+    }
+  ],
+  "Purple": [
+    {
+      "name": "Royal Velvet",
+      "colors": [
+        "#2b0a3d",
+        "#4a1d6e",
+        "#7b2fbe",
+        "#b26ee8",
+        "#e8c8ff"
+      ]
+    },
+    {
+      "name": "Grape Soda",
+      "colors": [
+        "#5f0f9f",
+        "#8338ec",
+        "#b5179e",
+        "#f72585",
+        "#ffd6ff"
+      ]
+    },
+    {
+      "name": "Amethyst",
+      "colors": [
+        "#10002b",
+        "#240046",
+        "#5a189a",
+        "#9d4edd",
+        "#e0aaff"
+      ]
+    },
+    {
+      "name": "Twilight Bloom",
+      "colors": [
+        "#6247aa",
+        "#815ac0",
+        "#a06cd5",
+        "#d2b7e5",
+        "#ffd9da"
+      ]
+    },
+    {
+      "name": "Orchid Fade",
+      "colors": [
+        "#3c1642",
+        "#6f2dbd",
+        "#9163cb",
+        "#c77dff",
+        "#ff9de2"
+      ]
+    }
+  ],
+  "Blue": [
+    {
+      "name": "Deep Ocean",
+      "colors": [
+        "#03045e",
+        "#0077b6",
+        "#00b4d8",
+        "#90e0ef",
+        "#caf0f8"
+      ]
+    },
+    {
+      "name": "Midnight Sky",
+      "colors": [
+        "#0d1b2a",
+        "#1b263b",
+        "#415a77",
+        "#778da9",
+        "#e0e1dd"
+      ]
+    },
+    {
+      "name": "Arctic Ice",
+      "colors": [
+        "#dff6ff",
+        "#9ad1ec",
+        "#47b5ff",
+        "#1363df",
+        "#06283d"
+      ]
+    },
+    {
+      "name": "Azure Dream",
+      "colors": [
+        "#2b32b2",
+        "#1488cc",
+        "#4fc3f7",
+        "#b3e5fc"
+      ]
+    },
+    {
+      "name": "Sapphire Glow",
+      "colors": [
+        "#000428",
+        "#004e92",
+        "#2c73d2",
+        "#00c9a7",
+        "#c4fcef"
+      ]
+    },
+    {
+      "name": "Teal Current",
+      "colors": [
+        "#012a36",
+        "#0f4c5c",
+        "#1b98a2",
+        "#5adbff",
+        "#d6f6ff"
+      ]
+    },
+    {
+      "name": "Denim Wash",
+      "colors": [
+        "#14213d",
+        "#24476f",
+        "#3f6aa0",
+        "#7ea3cc",
+        "#d7e3f4"
+      ]
+    }
+  ],
+  "Red": [
+    {
+      "name": "Crimson Heat",
+      "colors": [
+        "#590d22",
+        "#a4133c",
+        "#ff4d6d",
+        "#ff8fa3",
+        "#ffccd5"
+      ]
+    },
+    {
+      "name": "Magma Flow",
+      "colors": [
+        "#250902",
+        "#640d14",
+        "#ad2831",
+        "#ff5a3d",
+        "#ffb562"
+      ]
+    },
+    {
+      "name": "Cherry Pop",
+      "colors": [
+        "#d90429",
+        "#ef233c",
+        "#f8c8dc",
+        "#2b2d42",
+        "#edf2f4"
+      ]
+    },
+    {
+      "name": "Scarlet Sun",
+      "colors": [
+        "#e8100c",
+        "#ff5714",
+        "#ffb400",
+        "#f21b3f",
+        "#8c0303"
+      ]
+    },
+    {
+      "name": "Rosewood",
+      "colors": [
+        "#3d0814",
+        "#6e1423",
+        "#a71e34",
+        "#e01e37",
+        "#fcb9c1"
+      ]
+    },
+    {
+      "name": "Blood Orange",
+      "colors": [
+        "#931621",
+        "#d63514",
+        "#ff6a13",
+        "#ffa552",
+        "#ffe3c4"
+      ]
+    }
+  ],
+  "Green": [
+    {
+      "name": "Forest Depth",
+      "colors": [
+        "#081c15",
+        "#1b4332",
+        "#2d6a4f",
+        "#52b788",
+        "#b7e4c7"
+      ]
+    },
+    {
+      "name": "Lime Fizz",
+      "colors": [
+        "#9ef01a",
+        "#70e000",
+        "#38b000",
+        "#004b23",
+        "#ccff33"
+      ]
+    },
+    {
+      "name": "Jade Garden",
+      "colors": [
+        "#00a878",
+        "#66d19e",
+        "#d8f1a0",
+        "#f3c178",
+        "#2a4d3e"
+      ]
+    },
+    {
+      "name": "Matcha Cream",
+      "colors": [
+        "#606c38",
+        "#87986a",
+        "#b5c99a",
+        "#e9f5db",
+        "#f9f7dc"
+      ]
+    },
+    {
+      "name": "Emerald City",
+      "colors": [
+        "#013026",
+        "#036649",
+        "#05a66b",
+        "#2ee6a8",
+        "#c6ffe6"
+      ]
+    },
+    {
+      "name": "Moss & Stone",
+      "colors": [
+        "#3a4a3f",
+        "#5c7160",
+        "#8a9a80",
+        "#c2c8ac",
+        "#e8e6d9"
+      ]
+    }
+  ],
+  "Warm": [
+    {
+      "name": "Golden Hour",
+      "colors": [
+        "#ffba08",
+        "#faa307",
+        "#f48c06",
+        "#e85d04",
+        "#dc2f02"
+      ]
+    },
+    {
+      "name": "Terracotta",
+      "colors": [
+        "#6f3222",
+        "#a24936",
+        "#d36135",
+        "#ecb390",
+        "#f6e7cb"
+      ]
+    },
+    {
+      "name": "Autumn Ember",
+      "colors": [
+        "#3a1f04",
+        "#7f4200",
+        "#c36f09",
+        "#f49d37",
+        "#f2e3bc"
+      ]
+    },
+    {
+      "name": "Desert Dune",
+      "colors": [
+        "#f4e3c1",
+        "#e3c393",
+        "#cf9b52",
+        "#a76f2e",
+        "#6c4a1f"
+      ]
+    },
+    {
+      "name": "Honey Amber",
+      "colors": [
+        "#ffc971",
+        "#ffb627",
+        "#ff9505",
+        "#e2711d",
+        "#cc5803"
+      ]
+    }
+  ],
+  "Cream": [
+    {
+      "name": "Vanilla Silk",
+      "colors": [
+        "#fffbeb",
+        "#fef3c7",
+        "#fde68a",
+        "#f5d0a9",
+        "#e8c07d"
+      ]
+    },
+    {
+      "name": "Latte Art",
+      "colors": [
+        "#ede0d4",
+        "#e6ccb2",
+        "#ddb892",
+        "#b08968",
+        "#7f5539"
+      ]
+    },
+    {
+      "name": "Ivory Rose",
+      "colors": [
+        "#fffcf2",
+        "#f8edeb",
+        "#fcd5ce",
+        "#fec89a",
+        "#d8e2dc"
+      ]
+    },
+    {
+      "name": "Oat & Honey",
+      "colors": [
+        "#f7f0e0",
+        "#eddcbb",
+        "#dfc28f",
+        "#caa15e",
+        "#a4753a"
+      ]
+    },
+    {
+      "name": "Paper & Sand",
+      "colors": [
+        "#fbf8f1",
+        "#f0e8d8",
+        "#e0d2b8",
+        "#c7b299",
+        "#a08e78"
+      ]
+    }
+  ],
+  "Dark": [
+    {
+      "name": "Obsidian Glow",
+      "colors": [
+        "#0b090a",
+        "#161a1d",
+        "#660708",
+        "#e5383b",
+        "#f5f3f4"
+      ]
+    },
+    {
+      "name": "Cyber Night",
+      "colors": [
+        "#10002b",
+        "#3c096c",
+        "#7b2cbf",
+        "#c77dff",
+        "#e0aaff"
+      ]
+    },
+    {
+      "name": "Void Ember",
+      "colors": [
+        "#000000",
+        "#14213d",
+        "#fca311",
+        "#e5e5e5"
+      ]
+    },
+    {
+      "name": "Neon Noir",
+      "colors": [
+        "#0f0e17",
+        "#ff8906",
+        "#f25f4c",
+        "#e53170",
+        "#a7a9be"
+      ]
+    },
+    {
+      "name": "Deep Space",
+      "colors": [
+        "#030014",
+        "#150a33",
+        "#2e1a6b",
+        "#5138b0",
+        "#8f7bff"
+      ]
+    },
+    {
+      "name": "Ink & Gold",
+      "colors": [
+        "#0a0a0a",
+        "#1f1c18",
+        "#6e5a2e",
+        "#c9a227",
+        "#f2d472"
+      ]
+    }
+  ],
+  "Retro": [
+    {
+      "name": "70s Kitchen",
+      "colors": [
+        "#e8b004",
+        "#d97904",
+        "#a63c06",
+        "#4b6b31",
+        "#f3e6c8"
+      ]
+    },
+    {
+      "name": "Arcade Carpet",
+      "colors": [
+        "#12006e",
+        "#7b00b4",
+        "#ff2079",
+        "#00e5ff",
+        "#ffd300"
+      ]
+    },
+    {
+      "name": "Polaroid",
+      "colors": [
+        "#f2efe9",
+        "#7fc8c2",
+        "#f2a0a1",
+        "#f8d49b",
+        "#5b6d8f"
+      ]
+    },
+    {
+      "name": "Diner Days",
+      "colors": [
+        "#d72638",
+        "#3f88c5",
+        "#f5f0e1",
+        "#ffba08",
+        "#140f2d"
+      ]
+    },
+    {
+      "name": "Cassette",
+      "colors": [
+        "#f45b69",
+        "#f7d002",
+        "#22aed1",
+        "#114b5f",
+        "#e4dfda"
+      ]
+    }
+  ],
+  "Black & White": [
+    {
+      "name": "Pure Mono",
+      "colors": [
+        "#000000",
+        "#3d3d3d",
+        "#7a7a7a",
+        "#bdbdbd",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "High Contrast",
+      "colors": [
+        "#000000",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "Silver Fog",
+      "colors": [
+        "#212529",
+        "#495057",
+        "#adb5bd",
+        "#dee2e6",
+        "#f8f9fa"
+      ]
+    },
+    {
+      "name": "Charcoal Sketch",
+      "colors": [
+        "#101113",
+        "#2b2d31",
+        "#55585e",
+        "#9a9ea6",
+        "#e6e8eb"
+      ]
+    }
+  ],
+  "Common": [
+    {
+      "name": "Aurora Borealis",
+      "colors": [
+        "#00c9a7",
+        "#845ec2",
+        "#4b4453",
+        "#008f7a",
+        "#c4fcef"
+      ]
+    },
+    {
+      "name": "Retro Wave",
+      "colors": [
+        "#2d00f7",
+        "#e500a4",
+        "#f20089",
+        "#ffbd00",
+        "#00f5d4"
+      ]
+    },
+    {
+      "name": "Earth Tones",
+      "colors": [
+        "#582f0e",
+        "#7f4f24",
+        "#a68a64",
+        "#c2c5aa",
+        "#656d4a"
+      ]
+    },
+    {
+      "name": "Tropical Punch",
+      "colors": [
+        "#ff6f61",
+        "#ffcc5c",
+        "#88d8b0",
+        "#6b5b95",
+        "#f7cac9"
+      ]
+    },
+    {
+      "name": "Vaporwave",
+      "colors": [
+        "#ff71ce",
+        "#01cdfe",
+        "#05ffa1",
+        "#b967ff",
+        "#fffb96"
+      ]
+    },
+    {
+      "name": "Nordic Frost",
+      "colors": [
+        "#2e3440",
+        "#4c566a",
+        "#81a1c1",
+        "#88c0d0",
+        "#eceff4"
+      ]
+    },
+    {
+      "name": "Sakura Season",
+      "colors": [
+        "#fdf0f5",
+        "#ffc2d4",
+        "#ff8fab",
+        "#fb6f92",
+        "#4a2545"
+      ]
+    }
+  ]
+}
