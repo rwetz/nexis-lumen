@@ -12,3 +12,13 @@
 
 /* App-specific rules only below this line. Anything general belongs
  * upstream in @nexis/design. */
+
+/* Solid dialogs under window glass. The package's glass.css glasses every
+   dialog when window glass is on, ignoring GlassScope glass={false}
+   (nexis-design SCAFFOLD-ISSUES #37). Remove once the package honours the scope. */
+html[data-glass-chrome] [data-slot="dialog-content"][data-solid] {
+  background-color: var(--popover) !important;
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

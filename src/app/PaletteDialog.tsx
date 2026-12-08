@@ -7,7 +7,7 @@
 // Preset palettes, by category. Picking one applies it and closes.
 
 import * as React from "react";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Segmented, cn, GlassScope } from "@nexis/design";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, cn, GlassScope } from "@nexis/design";
 import { PALETTES, PALETTE_CATEGORIES, type Palette, type PaletteCategory } from "../lib/palettes";
 
 export function PaletteDialog({
@@ -26,14 +26,24 @@ export function PaletteDialog({
     // Solid, not glass: text over a bright live wallpaper must stay readable (RULES R6.17).
     <GlassScope glass={false}>
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-2xl" data-solid="">
         <DialogHeader>
           <DialogTitle>Palettes</DialogTitle>
           <DialogDescription>Every generator samples its colours from the palette, in order.</DialogDescription>
         </DialogHeader>
-        <div className="overflow-x-auto pb-1">
-          <Segmented label="Category" size="sm" value={category} onChange={setCategory} segments={PALETTE_CATEGORIES.map((c) => ({ id: c, label: c }))} />
-        </div>
+        {/* Twelve categories do not fit a segmented bar at dialog width (SCAFFOLD-ISSUES #34). */}
+        <Select value={category} onValueChange={(v) => setCategory(v as PaletteCategory)}>
+          <SelectTrigger aria-label="Category" className="w-56">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {PALETTE_CATEGORIES.map((c) => (
+              <SelectItem key={c} value={c}>
+                {c} ({PALETTES[c].length})
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <div className="grid max-h-[50vh] grid-cols-2 gap-2 overflow-y-auto nexis-scrollbar sm:grid-cols-3">
           {PALETTES[category].map((p) => {
             const selected = p.name === current.name && p.colors.join() === current.colors.join();

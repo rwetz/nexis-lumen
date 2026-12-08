@@ -17,7 +17,7 @@ export function Welcome({ open, onOpenChange, generatorName }: { open: boolean; 
     // Solid, not glass: text over a bright live wallpaper must stay readable (RULES R6.17).
     <GlassScope glass={false}>
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md" data-solid="">
         <DialogHeader className="items-start gap-3">
           <AppLogo className="size-10 text-brand" />
           <DialogTitle>Welcome to Lumen</DialogTitle>
