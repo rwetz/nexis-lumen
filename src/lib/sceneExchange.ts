@@ -1,4 +1,4 @@
-import { GENERATORS } from "./generators";
+import { findGenerator } from "./generators";
 import type { Palette } from "./palettes";
 import { parsePortablePalette } from "./paletteExchange";
 
@@ -15,7 +15,7 @@ export function parsePortableScene(raw: unknown): PortableScene {
   if (value.format !== "nexis-lumen-scene" || value.version !== 1) throw new Error("Unsupported scene format or version");
   const palette = parsePortablePalette(raw);
   const scene = value.scene;
-  const generator = scene && typeof scene.generator === "string" ? GENERATORS.find((g) => g.id === scene.generator) : null;
+  const generator = scene && typeof scene.generator === "string" ? findGenerator(scene.generator) : null;
   if (!scene || !generator || !Number.isSafeInteger(scene.seed) || scene.seed < 0 || scene.seed > 1_000_000_000 ||
     typeof scene.mouseStrength !== "number" || !Number.isFinite(scene.mouseStrength) || scene.mouseStrength < 0 || scene.mouseStrength > 1 ||
     typeof scene.params !== "object" || scene.params === null || Array.isArray(scene.params)) throw new Error("Invalid scene settings");

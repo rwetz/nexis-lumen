@@ -22,8 +22,9 @@ export type Prefs = {
   customWidth: number;
   customHeight: number;
   clipSeconds: number;
-  mouseStrength: number;
   workspaceLabel: string;
+  /** Composed generators kept from Discover (mix-… ids), newest first. */
+  saved: string[];
 };
 
 export const DEFAULT_PREFS: Prefs = {
@@ -34,8 +35,8 @@ export const DEFAULT_PREFS: Prefs = {
   customWidth: 3840,
   customHeight: 2160,
   clipSeconds: 8,
-  mouseStrength: 0.5,
   workspaceLabel: "My workspace",
+  saved: [],
 };
 
 const KEY = "nexis-lumen.prefs.v1";

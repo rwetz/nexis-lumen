@@ -7,7 +7,6 @@ export const quasicrystal: GeneratorDef = {
   id: "quasi",
   name: "Quasicrystal",
   tagline: "Non-periodic symmetry",
-  category: "tiling",
   params: [
     { key: "sym", label: "Symmetry", uniform: "u_sym", min: 5, max: 12, step: 1, default: 7 },
     { key: "freq", label: "Frequency", uniform: "u_freq", min: 10, max: 120, step: 1, default: 48 },
@@ -21,7 +20,7 @@ uniform float u_contrast;
 uniform float u_speed;
 
 void main() {
-  vec2 uv = mouseWarp(uvCoord());
+  vec2 uv = uvCoord();
   vec2 so = seedOffset() * 0.03;
   float t = u_time * u_speed * 0.5;
 

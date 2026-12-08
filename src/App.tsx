@@ -36,7 +36,7 @@ import {
 } from "@nexis/design";
 import { onOpenUrl, getCurrent } from "@tauri-apps/plugin-deep-link";
 import { WallpaperEngine } from "./lib/webgl/engine";
-import { CATEGORIES, GENERATORS, generatorsInCategory, getGenerator } from "./lib/generators";
+import { GENERATORS, GROUPS, findGenerator, getGenerator } from "./lib/generators";
 import { randomPalette } from "./lib/palettes";
 import { exportEmbedHTML, exportStill, recordWebM, RESOLUTION_PRESETS } from "./lib/export";
 import { handoffFile, paletteFile, readLumenFile, sceneFilename, sceneOf, slug, useStudio } from "./app/studio";
@@ -46,30 +46,46 @@ import { Inspector, type InspectorTab } from "./app/Inspector";
 import { PaletteDialog } from "./app/PaletteDialog";
 import { Settings, type SettingsSection } from "./app/Settings";
 import { Welcome } from "./app/Welcome";
+import { Discover } from "./app/Discover";
 
-const TREE: TreeNode[] = CATEGORIES.map((c) => ({
-  id: `cat:${c.id}`,
-  label: c.label,
-  children: generatorsInCategory(c.id).map((g) => ({ id: g.id, label: g.name, icon: "image" as const })),
-}));
+// The sidebar: Discover, the hand-written groups, then saved mixes (and the
+// mix being looked at, until it is saved).
+function sidebarTree(saved: string[], current: string): TreeNode[] {
+  const mixes = current.startsWith("mix-") && !saved.includes(current) ? [current, ...saved] : saved;
+  return [
+    { id: "discover", label: "Discover", icon: "sparkle" },
+    ...GROUPS.map((g) => ({ id: `group:${g.id}`, label: g.label, children: g.generators.map((d) => ({ id: d.id, label: d.name, icon: "image" as const })) })),
+    ...(mixes.length
+      ? [{
+          id: "group:saved",
+          label: "Saved",
+          children: mixes.flatMap((id) => {
+            const def = findGenerator(id);
+            return def ? [{ id, label: def.name, icon: "star" as const, meta: saved.includes(id) ? undefined : "Not saved" }] : [];
+          }),
+        }]
+      : []),
+  ];
+}
 const SECTIONS: SettingsSection[] = ["general", "appearance", "export", "about"];
 const randomSeed = () => Math.floor(Math.random() * 10000);
 
-type Route = { page: "studio"; generator?: string } | { page: "settings"; section: SettingsSection };
+type Route = { page: "studio"; generator?: string } | { page: "discover" } | { page: "settings"; section: SettingsSection };
 
 function parseRoute(href: string): Route {
   const path = href.replace(/^nexis-lumen:\/\/|^.*#\//, "").replace(/^\/+/, "");
   const [head, arg] = path.split("/");
   if (head === "settings") return { page: "settings", section: SECTIONS.includes(arg as SettingsSection) ? (arg as SettingsSection) : "general" };
-  if (head === "g" && arg && GENERATORS.some((g) => g.id === arg)) return { page: "studio", generator: arg };
+  if (head === "discover") return { page: "discover" };
+  if (head === "g" && arg && findGenerator(arg)) return { page: "studio", generator: arg };
   return { page: "studio" };
 }
 
 export default function App() {
   const prefs = usePrefs();
   const start = React.useMemo(() => parseRoute(window.location.hash), []);
-  const [studio, dispatch] = useStudio(start.page === "studio" ? start.generator : undefined, getPrefs().mouseStrength);
-  const [page, setPage] = React.useState<"studio" | "settings">(start.page);
+  const [studio, dispatch] = useStudio(start.page === "studio" ? start.generator : undefined);
+  const [page, setPage] = React.useState<"studio" | "discover" | "settings">(start.page);
   const [section, setSection] = React.useState<SettingsSection>(start.page === "settings" ? start.section : "general");
   const reduced = React.useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   const [playing, setPlaying] = React.useState(() => !(reduced && getPrefs().respectReducedMotion));
@@ -80,7 +96,6 @@ export default function App() {
   const [busy, setBusy] = React.useState<{ label: string; frac?: number } | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [maxExport, setMaxExport] = React.useState(0);
-  const [expanded, setExpanded] = React.useState<Set<string>>(() => new Set(CATEGORIES.map((c) => `cat:${c.id}`)));
   useCommandPaletteShortcut(() => setPaletteOpen((o) => !o));
 
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
@@ -94,6 +109,8 @@ export default function App() {
       if (r.page === "settings") {
         setSection(r.section);
         setPage("settings");
+      } else if (r.page === "discover") {
+        setPage("discover");
       } else {
         setPage("studio");
         if (r.generator) dispatch({ type: "generator", id: r.generator });
@@ -102,7 +119,7 @@ export default function App() {
     [dispatch],
   );
   React.useEffect(() => {
-    const hash = page === "settings" ? `#/settings/${section}` : `#/g/${studio.generatorId}`;
+    const hash = page === "settings" ? `#/settings/${section}` : page === "discover" ? "#/discover" : `#/g/${studio.generatorId}`;
     if (window.location.hash !== hash) history.replaceState(null, "", hash);
   }, [page, section, studio.generatorId]);
   React.useEffect(() => {
@@ -145,7 +162,6 @@ export default function App() {
       e.setParams(studio.allParams[generator.id]);
       e.setColors(studio.palette.colors);
       e.setSeed(studio.seed);
-      e.setMouseStrength(studio.mouseStrength);
       e.setPlaying(playing);
     } catch (err) {
       setError((err as Error).message);
@@ -156,7 +172,6 @@ export default function App() {
   React.useEffect(() => { engineRef.current?.setParams(params); }, [params]);
   React.useEffect(() => { engineRef.current?.setColors(studio.palette.colors); }, [studio.palette]);
   React.useEffect(() => { engineRef.current?.setSeed(studio.seed); }, [studio.seed]);
-  React.useEffect(() => { engineRef.current?.setMouseStrength(studio.mouseStrength); }, [studio.mouseStrength]);
   React.useEffect(() => { engineRef.current?.setPlaying(playing); }, [playing]);
 
   // Space pauses, as in web Lumen, unless a control has focus.
@@ -276,8 +291,11 @@ export default function App() {
   };
   keys.current = { open: () => void openFile(), save: () => void saveScene(), exp: exportNow };
 
+  const [expanded, setExpanded] = React.useState<Set<string>>(() => new Set([...GROUPS.map((g) => `group:${g.id}`), "group:saved"]));
+  const tree = React.useMemo(() => sidebarTree(prefs.saved, studio.generatorId), [prefs.saved, studio.generatorId]);
   const selectNode = (id: string) => {
-    if (!id.startsWith("cat:")) dispatch({ type: "generator", id });
+    if (id === "discover") go({ page: "discover" });
+    else if (!id.startsWith("group:")) go({ page: "studio", generator: id });
   };
 
   return (
@@ -306,11 +324,14 @@ export default function App() {
           <ResizablePanel defaultSize="18%" minSize="12%" className="bg-sidebar">
             <div className="flex h-9 items-center px-3 text-caption font-medium tracking-wide text-muted-foreground uppercase">Generators</div>
             <div className="h-[calc(100%-2.25rem)] overflow-y-auto nexis-scrollbar">
-              <Tree label="Generators" nodes={TREE} expanded={expanded} onExpandedChange={setExpanded} selected={studio.generatorId} onSelect={selectNode} />
+              <Tree label="Generators" nodes={tree} expanded={expanded} onExpandedChange={setExpanded} selected={page === "discover" ? "discover" : studio.generatorId} onSelect={selectNode} />
             </div>
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize="58%" minSize="30%">
+            {page === "discover" ? (
+              <Discover colors={studio.palette.colors} current={studio.generatorId} onOpen={(id) => go({ page: "studio", generator: id })} />
+            ) : (
             <div className="relative h-full">
               <canvas ref={canvasRef} aria-label={`${generator.name}: ${generator.tagline}`} className="block size-full" />
               {error && (
@@ -322,6 +343,7 @@ export default function App() {
                 </Empty>
               )}
             </div>
+            )}
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize="24%" minSize="16%" className="bg-sidebar/40">
@@ -377,6 +399,11 @@ export default function App() {
         onOpenChange={setPaletteOpen}
         commands={[
           ...GENERATORS.map((g) => ({ id: `g:${g.id}`, label: g.name, group: "Generators", icon: "image" as const, run: () => go({ page: "studio", generator: g.id }) })),
+          { id: "discover", label: "Discover generators", group: "Generators", icon: "sparkle", run: () => go({ page: "discover" }) },
+          ...prefs.saved.flatMap((id) => {
+            const def = findGenerator(id);
+            return def ? [{ id: `g:${id}`, label: def.name, group: "Saved", icon: "star" as const, run: () => go({ page: "studio", generator: id }) }] : [];
+          }),
           { id: "play", label: playing ? "Pause" : "Play", group: "Studio", icon: playing ? "pause" : "play", shortcut: "Space", run: () => setPlaying((p) => !p) },
           { id: "seed", label: "New seed", group: "Studio", icon: "shuffle", run: reroll },
           { id: "reset", label: "Reset the generator's controls", group: "Studio", icon: "revert", run: () => dispatch({ type: "resetParams" }) },

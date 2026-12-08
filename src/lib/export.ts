@@ -145,12 +145,6 @@ var VS = ${JSON.stringify(VERTEX_SHADER)};
 var FS = ${JSON.stringify(snapshot.fragmentSource)};
 var canvas = document.getElementById("c");
 var raf = 0, tries = 0;
-var mouse = [10, 10], mouseS = [10, 10];
-addEventListener("pointermove", function (e) {
-  var m = Math.min(innerWidth, innerHeight);
-  mouse = [(e.clientX - innerWidth / 2) / m, -(e.clientY - innerHeight / 2) / m];
-});
-addEventListener("pointerout", function () { mouse = [10, 10]; });
 function resize() {
   var d = Math.min(devicePixelRatio || 1, 2);
   canvas.width = innerWidth * d; canvas.height = innerHeight * d;
@@ -191,14 +185,10 @@ function boot() {
   (function frame() {
     if (gl.isContextLost()) return;
     var t = CFG.startTime + (performance.now() - t0) / 1000;
-    mouseS[0] += (mouse[0] - mouseS[0]) * 0.06;
-    mouseS[1] += (mouse[1] - mouseS[1]) * 0.06;
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U("u_resolution"), canvas.width, canvas.height);
     gl.uniform1f(U("u_time"), t);
     gl.uniform1f(U("u_seed"), CFG.seed);
-    gl.uniform2f(U("u_mouse"), mouseS[0], mouseS[1]);
-    gl.uniform1f(U("u_mouseStrength"), CFG.uniforms.u_mouseStrength || 0.5);
     gl.uniform3fv(U("u_colors"), new Float32Array(CFG.colors));
     gl.uniform1i(U("u_colorCount"), CFG.colorCount);
     for (var k in CFG.uniforms) gl.uniform1f(U(k), CFG.uniforms[k]);

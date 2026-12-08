@@ -4,7 +4,7 @@
 // ║  2026                                ║
 // ╚══════════════════════════════════════╝
 //
-// The inspector: Controls (seed, the generator's params, mouse warp), Palette
+// The inspector: Controls (seed and the generator's params), Palette
 // (swatches, presets, files) and Export (stills up to 8K, WebM, embed).
 
 import * as React from "react";
@@ -84,15 +84,29 @@ export function Inspector(p: Props) {
   );
 }
 
+// Composed generators can be kept in the sidebar's Saved group.
+function SaveMix({ id }: { id: string }) {
+  const { saved } = usePrefs();
+  const on = saved.includes(id);
+  return (
+    <Button variant="outline" size="sm" onClick={() => setPrefs({ saved: on ? saved.filter((s) => s !== id) : [id, ...saved] })}>
+      <Icon name="star" active={on} swap /> {on ? "Saved" : "Save"}
+    </Button>
+  );
+}
+
 function Controls({ studio, generator, dispatch, onReroll }: Props) {
   const params = studio.allParams[generator.id];
   const defaults = defaultParams(generator.id);
   const edited = generator.params.some((d) => params[d.uniform] !== defaults[d.uniform]);
   return (
     <div className="flex flex-col gap-3 p-3">
-      <div>
-        <div className="text-ui font-medium">{generator.name}</div>
-        <p className="text-ui text-muted-foreground">{generator.tagline}</p>
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <div className="text-ui font-medium">{generator.name}</div>
+          <p className="text-ui text-muted-foreground">{generator.tagline}</p>
+        </div>
+        {generator.id.startsWith("mix-") && <SaveMix id={generator.id} />}
       </div>
       <PanelSection title="Seed">
         <div className="flex items-center gap-2">
@@ -137,17 +151,6 @@ function Controls({ studio, generator, dispatch, onReroll }: Props) {
             </ControlRow>
           ))}
         </div>
-      </PanelSection>
-      <PanelSection title="Pointer">
-        <ControlRow
-          label="Mouse warp"
-          hint="How strongly the field bends toward the pointer. Exports leave it out."
-          edited={studio.mouseStrength !== 0.5}
-          onReset={() => dispatch({ type: "mouse", value: 0.5 })}
-          value={fmt(studio.mouseStrength, 0.01)}
-        >
-          <Slider className="w-full" aria-label="Mouse warp" value={[studio.mouseStrength]} min={0} max={1} step={0.01} onValueChange={([v]) => dispatch({ type: "mouse", value: v })} />
-        </ControlRow>
       </PanelSection>
     </div>
   );

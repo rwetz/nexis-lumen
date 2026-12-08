@@ -6,7 +6,7 @@
 
 <p align="center">
   A <a href="https://github.com/rwetz/nexis-design">Nexis</a> studio for generative wallpapers:
-  28 WebGL2 shader generators, tuned live, exported up to 8K.
+  WebGL2 shader generators, hand-written and composed, tuned live, exported up to 8K.
 </p>
 
 <p align="center">
@@ -29,17 +29,22 @@ the other.
 
 ## Features
 
-- **28 generators in six families.** Flow, Tiling, Recursion, Fractal,
-  Harmonics and Structure, each a single-pass WebGL2 fragment shader with its
-  own controls.
-- **Live controls.** Seed with reroll, every parameter on a slider with
-  reset, and a mouse warp that bends the field toward the pointer.
+- **Twelve hand-written generators in three groups.** Glass (the Nexis
+  heptagram raymarched as woven glass, a cluster of three, a heptagram
+  tunnel), Light (Veil, Shafts, Blinds, Silk) and Pattern (Contour,
+  Quasicrystal, Kaleido, Interference, Moire).
+- **Discover.** 252 composed generators, each a source field (waves,
+  ripples, rings, terrain, spiral, heptagram, silk), a transform of space
+  (plain, fold, tunnel, twist, warp, tile) and a look (bands, lines, glow,
+  ink, dither, sheen). Shuffle a grid of previews in your palette, pin any
+  part, open one to tune it and save it to the sidebar.
+- **Live controls.** Seed with reroll and every parameter on a slider with
+  reset.
 - **Palettes.** 79 presets in twelve categories, a random pick, and
   2 to 8 colours you can edit one by one.
 - **Export.**
   - PNG, JPEG or WebP stills from Full HD to 8K, phone and ultrawide, or a
-    custom size, rendered offscreen at that exact size (stills leave the
-    mouse warp out).
+    custom size, rendered offscreen at that exact size.
   - WebM clips of 3 to 30 seconds.
   - A self-contained HTML embed of a few KB.
 - **Nexis exchange.**

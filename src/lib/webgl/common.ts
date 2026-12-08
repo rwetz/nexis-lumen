@@ -1,5 +1,6 @@
 // Shared GLSL chunks. Every generator fragment shader is prefixed with FRAG_HEADER,
-// so it has simplex noise, fbm, palette sampling and mouse-warp available.
+// so it has simplex noise, fbm, palette sampling, the finishing pass and the
+// Nexis heptagram available.
 
 export const VERTEX_SHADER = `#version 300 es
 void main() {
@@ -15,8 +16,6 @@ out vec4 outColor;
 
 uniform vec2  u_resolution;
 uniform float u_time;
-uniform vec2  u_mouse;         // centered, aspect-corrected, same space as uv()
-uniform float u_mouseStrength; // 0..1
 uniform vec3  u_colors[8];
 uniform int   u_colorCount;
 uniform float u_seed;
@@ -92,14 +91,6 @@ vec2 uvCoord() {
   return (gl_FragCoord.xy - 0.5 * u_resolution) / min(u_resolution.x, u_resolution.y);
 }
 
-// Subtle warp: space near the cursor is pulled toward it with gaussian falloff.
-vec2 mouseWarp(vec2 uv) {
-  vec2 d = uv - u_mouse;
-  float dist2 = dot(d, d);
-  float fall = exp(-dist2 * 10.0);
-  return uv - d * fall * u_mouseStrength * 0.35;
-}
-
 // Smooth wrap-around sample of the active palette. t is free-running.
 vec3 getColor(float t) {
   float n = float(u_colorCount);
@@ -108,5 +99,68 @@ vec3 getColor(float t) {
   int j = (i + 1) % u_colorCount;
   float f = smoothstep(0.0, 1.0, fract(x));
   return mix(u_colors[i], u_colors[j], f);
+}
+
+mat2 rot2(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+
+// ---- finishing ----------------------------------------------------------
+
+// Film grain, a few percent, so dark gradients do not band.
+float grain() { return hash21(gl_FragCoord.xy + fract(u_time * 7.13) * 91.7) - 0.5; }
+
+vec3 finish(vec3 col, vec2 uv) {
+  col *= 1.0 - 0.55 * smoothstep(0.35, 1.05, length(uv * vec2(0.85, 1.0)));
+  col += grain() * 0.035;
+  return max(col, 0.0);
+}
+
+// Soft tone map for additive glow, so bright overlaps roll off instead of clipping.
+vec3 tonemap(vec3 c) { return 1.0 - exp(-c * 1.15); }
+
+// ---- the Nexis heptagram ------------------------------------------------
+// The mark is a {7/2} star drawn as one woven band. Radius 1, one point down.
+
+const float TAU = 6.28318530718;
+
+vec2 heptaVert(int k) {
+  float a = TAU * float(k % 7) / 7.0;
+  return vec2(sin(a), -cos(a));
+}
+
+// Distance to band i in the plane (half-width w), mitred where it meets its
+// neighbours. s is the position along the band, 0 to 1.
+float heptaEdge(vec2 p, int i, float w, out float s) {
+  vec2 a = heptaVert(2 * i), b = heptaVert(2 * i + 2);
+  vec2 d = b - a;
+  float L = length(d);
+  d /= L;
+  vec2 n = heptaVert(2 * i + 1);          // outward normal of this band
+  vec2 q = p - a;
+  float along = dot(q, d);
+  s = clamp(along / L, 0.0, 1.0);
+  float box = max(abs(along - 0.5 * L) - (0.5 * L + 2.5 * w), abs(dot(p, n) - cos(TAU / 7.0)) - w);
+  float c = cos(TAU / 7.0) + w;
+  float miter = max(dot(p, heptaVert(2 * i + 3)) - c, dot(p, heptaVert(2 * i + 13)) - c);
+  return max(box, miter);
+}
+
+float sdHepta(vec2 p, float w) {
+  float d = 1e9, s;
+  for (int i = 0; i < 7; i++) d = min(d, heptaEdge(p, i, w, s));
+  return d;
+}
+
+// The woven mark as a solid: bands of half-width w and half-thickness h that
+// rise and dip (amp) so each one passes over, then under, the bands it crosses.
+float sdHepta3(vec3 p, float w, float h, float amp) {
+  const float r = 0.035;
+  float d = 1e9, s;
+  for (int i = 0; i < 7; i++) {
+    float e = heptaEdge(p.xy, i, w - r, s);
+    float z = p.z - amp * sin(TAU * s);
+    vec2 q = vec2(e, abs(z) - (h - r));
+    d = min(d, min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r);
+  }
+  return d;
 }
 `;

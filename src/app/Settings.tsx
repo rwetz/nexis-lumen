@@ -26,7 +26,6 @@ import {
   SettingsLayout,
   SettingsPage,
   SidebarNav,
-  Slider,
   Switch,
   useTheme,
 } from "@nexis/design";
@@ -83,9 +82,6 @@ function General() {
         </SettingRow>
         <SettingRow label="Reduced motion" description="Start paused when the system asks for less motion. Press Space to play." htmlFor="reduced">
           <Switch id="reduced" checked={prefs.respectReducedMotion} onCheckedChange={(v) => setPrefs({ respectReducedMotion: v })} />
-        </SettingRow>
-        <SettingRow label="Mouse warp" description="How strongly new scenes bend toward the pointer." align="stretch">
-          <Slider aria-label="Mouse warp" value={[prefs.mouseStrength]} min={0} max={1} step={0.01} onValueChange={([v]) => setPrefs({ mouseStrength: v })} />
         </SettingRow>
       </SettingsGroup>
     </SettingsPage>
@@ -211,12 +207,14 @@ function ExportDefaults() {
 }
 
 function About() {
+  const prefs = usePrefs();
   return (
     <SettingsPage title="About" description="Generative wallpapers from WebGL2 shaders, in the Nexis family.">
       <PropertyList
         items={[
           { label: "Lumen", value: VERSION, mono: true },
           { label: "Generators", value: GENERATORS.length, mono: true },
+          { label: "Saved mixes", value: prefs.saved.length, mono: true },
           { label: "Link scheme", value: "nexis-lumen://g/<generator>", mono: true },
           { label: "Source", value: "github.com/rwetz/nexis-lumen", mono: true },
         ]}

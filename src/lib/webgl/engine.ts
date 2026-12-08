@@ -25,10 +25,6 @@ export class WallpaperEngine {
   private params: Record<string, number> = {}; // uniform name -> value
   private colors: string[] = [];
   private seed = 1000;
-  private mouseStrength = 0.5;
-
-  private mouseTarget: [number, number] = [10, 10]; // start far offscreen
-  private mouseSmooth: [number, number] = [10, 10];
 
   private resizeObserver: ResizeObserver;
 
@@ -47,8 +43,6 @@ export class WallpaperEngine {
     this.resizeObserver.observe(canvas);
     this.resize();
 
-    canvas.addEventListener("pointermove", this.onPointerMove);
-    canvas.addEventListener("pointerleave", this.onPointerLeave);
     canvas.addEventListener("webglcontextlost", this.onContextLost);
     canvas.addEventListener("webglcontextrestored", this.onContextRestored);
 
@@ -80,10 +74,6 @@ export class WallpaperEngine {
 
   setSeed(seed: number) {
     this.seed = seed;
-  }
-
-  setMouseStrength(v: number) {
-    this.mouseStrength = v;
   }
 
   setPlaying(playing: boolean) {
@@ -137,7 +127,7 @@ export class WallpaperEngine {
       throw new Error("Could not allocate an export framebuffer at this size.");
     }
 
-    this.draw(width, height, true);
+    this.draw(width, height);
 
     const pixels = new Uint8Array(width * height * 4);
     gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
@@ -163,8 +153,6 @@ export class WallpaperEngine {
   dispose() {
     cancelAnimationFrame(this.raf);
     this.resizeObserver.disconnect();
-    this.canvas.removeEventListener("pointermove", this.onPointerMove);
-    this.canvas.removeEventListener("pointerleave", this.onPointerLeave);
     this.canvas.removeEventListener("webglcontextlost", this.onContextLost);
     this.canvas.removeEventListener("webglcontextrestored", this.onContextRestored);
     if (this.program) this.gl.deleteProgram(this.program);
@@ -182,21 +170,6 @@ export class WallpaperEngine {
     if (this.generator) this.setGenerator(this.generator);
   };
 
-  private onPointerMove = (e: PointerEvent) => {
-    const rect = this.canvas.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
-    const m = Math.min(w, h);
-    this.mouseTarget = [
-      (e.clientX - rect.left - w / 2) / m,
-      -(e.clientY - rect.top - h / 2) / m,
-    ];
-  };
-
-  private onPointerLeave = () => {
-    this.mouseTarget = [10, 10];
-  };
-
   private resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(this.canvas.clientWidth * dpr));
@@ -212,16 +185,11 @@ export class WallpaperEngine {
     this.lastTs = ts;
     if (this.playing) this.time += dt;
 
-    // smooth the cursor so the warp glides
-    const k = 1 - Math.exp(-dt * 6);
-    this.mouseSmooth[0] += (this.mouseTarget[0] - this.mouseSmooth[0]) * k;
-    this.mouseSmooth[1] += (this.mouseTarget[1] - this.mouseSmooth[1]) * k;
-
-    this.draw(this.canvas.width, this.canvas.height, false);
+    this.draw(this.canvas.width, this.canvas.height);
     this.raf = requestAnimationFrame(this.frame);
   };
 
-  private draw(width: number, height: number, still: boolean) {
+  private draw(width: number, height: number) {
     const gl = this.gl;
     if (!this.program) return;
 
@@ -234,9 +202,6 @@ export class WallpaperEngine {
     gl.uniform2f(loc("u_resolution"), width, height);
     gl.uniform1f(loc("u_time"), this.time);
     gl.uniform1f(loc("u_seed"), this.seed);
-    // stills render without the cursor warp so exports stay composable
-    gl.uniform2f(loc("u_mouse"), still ? 10 : this.mouseSmooth[0], still ? 10 : this.mouseSmooth[1]);
-    gl.uniform1f(loc("u_mouseStrength"), this.mouseStrength);
 
     const flat = new Float32Array(24);
     const n = Math.max(this.colors.length, 1);

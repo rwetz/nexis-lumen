@@ -7,7 +7,6 @@ export const moire: GeneratorDef = {
   id: "moire",
   name: "Moiré",
   tagline: "Ring interference beats",
-  category: "harmonics",
   params: [
     { key: "rings", label: "Ring Fields", uniform: "u_rings", min: 2, max: 3, step: 1, default: 2 },
     { key: "freq", label: "Frequency", uniform: "u_freq", min: 20, max: 240, step: 1, default: 90 },
@@ -23,7 +22,7 @@ uniform float u_soft;
 uniform float u_speed;
 
 void main() {
-  vec2 uv = mouseWarp(uvCoord());
+  vec2 uv = uvCoord();
   float t = u_time * u_speed * 0.15;
   float sd = hash11(u_seed) * 6.2831;
 

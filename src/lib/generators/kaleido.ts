@@ -7,7 +7,6 @@ export const kaleido: GeneratorDef = {
   id: "kaleido",
   name: "Kaleido",
   tagline: "Recursive fold contours",
-  category: "recursion",
   params: [
     { key: "iters", label: "Folds", uniform: "u_iters", min: 1, max: 9, step: 1, default: 5 },
     { key: "scale", label: "Scale", uniform: "u_scale", min: 0.5, max: 4, step: 0.05, default: 1.4 },
@@ -23,7 +22,7 @@ uniform float u_levels;
 uniform float u_speed;
 
 void main() {
-  vec2 uv = mouseWarp(uvCoord());
+  vec2 uv = uvCoord();
   vec2 so = seedOffset() * 0.01;
   float t = u_time * u_speed * 0.1;
 

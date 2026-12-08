@@ -7,7 +7,6 @@ export const interference: GeneratorDef = {
   id: "interference",
   name: "Interference",
   tagline: "Colliding wavefronts",
-  category: "harmonics",
   params: [
     { key: "sources", label: "Sources", uniform: "u_sources", min: 2, max: 8, step: 1, default: 4 },
     { key: "freq", label: "Frequency", uniform: "u_freq", min: 8, max: 90, step: 1, default: 32 },
@@ -23,7 +22,7 @@ uniform float u_drift;
 uniform float u_speed;
 
 void main() {
-  vec2 uv = mouseWarp(uvCoord());
+  vec2 uv = uvCoord();
   float t = u_time * u_speed;
   float sd = hash11(u_seed) * 100.0;
 
