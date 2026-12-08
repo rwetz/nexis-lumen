@@ -71,9 +71,9 @@ export function Inspector(p: Props) {
           value={p.tab}
           onChange={p.onTab}
           tabs={[
-            { id: "controls", label: "Controls", icon: "tools" },
-            { id: "palette", label: "Palette", icon: "eyedropper" },
-            { id: "export", label: "Export", icon: "export" },
+            { id: "controls", label: "Controls", icon: "gauge" },
+            { id: "palette", label: "Palette", icon: "brush" },
+            { id: "export", label: "Export", icon: "download" },
           ]}
         />
       </div>
@@ -182,16 +182,16 @@ function PaletteTab({ studio, dispatch, onPickPalette, onRandomPalette, onOpenFi
           <Button variant="outline" size="sm" disabled={colors.length >= MAX_COLORS} onClick={() => dispatch({ type: "addColor" })}>
             <Icon name="add" /> Add colour
           </Button>
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant="secondary" size="sm" onClick={onPickPalette}>
+            <Icon name="library" /> Presets
+          </Button>
+          <Button variant="secondary" size="sm" onClick={onRandomPalette}>
+            <Icon name="shuffle" /> Random
+          </Button>
+        </div>
         </div>
       </PanelSection>
-      <div className="grid grid-cols-2 gap-2">
-        <Button variant="secondary" size="sm" onClick={onPickPalette}>
-          <Icon name="grid" /> Presets
-        </Button>
-        <Button variant="secondary" size="sm" onClick={onRandomPalette}>
-          <Icon name="shuffle" /> Random
-        </Button>
-      </div>
       <PanelSection title="Files">
         <div className="flex flex-col gap-2">
           <Button variant="outline" size="sm" onClick={onOpenFile}>
@@ -201,7 +201,7 @@ function PaletteTab({ studio, dispatch, onPickPalette, onRandomPalette, onOpenFi
             <Icon name="save" /> Save scene
           </Button>
           <Button variant="outline" size="sm" onClick={onSavePalette}>
-            <Icon name="nexis" /> Export palette to Nexis
+            <Icon name="theme" /> Export palette to Nexis
           </Button>
         </div>
       </PanelSection>
@@ -211,7 +211,7 @@ function PaletteTab({ studio, dispatch, onPickPalette, onRandomPalette, onOpenFi
             <Input value={prefs.workspaceLabel} maxLength={80} onChange={(e) => setPrefs({ workspaceLabel: e.target.value })} />
           </Field>
           <Button variant="outline" size="sm" onClick={onSaveHandoff}>
-            <Icon name="send" /> Save handoff
+            <Icon name="share" /> Save handoff
           </Button>
         </div>
       </PanelSection>
