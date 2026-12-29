@@ -25,7 +25,7 @@ export const PALETTES = paletteData as Record<PaletteCategory, Palette[]>;
 
 export const PALETTE_CATEGORIES = Object.keys(PALETTES) as PaletteCategory[];
 
-export const DEFAULT_PALETTE = PALETTES.Vivid[3]; // Fluid Vivid Red
+export const DEFAULT_PALETTE = PALETTES.Dark[0]; // Nexis Glass
 
 export function randomPalette(): Palette {
   const all = PALETTE_CATEGORIES.flatMap((c) => PALETTES[c]);

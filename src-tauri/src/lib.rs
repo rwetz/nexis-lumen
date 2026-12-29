@@ -47,6 +47,8 @@ pub fn run() {
         }))
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_os::init())
+        // Start in the look Nexis Hub shares, if it shares one.
+        .plugin(nexis_family::shared_look("nexis-lumen"))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_store::Builder::new().build())

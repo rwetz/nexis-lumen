@@ -5,11 +5,11 @@
 // ╚══════════════════════════════════════╝
 //
 // The scene being edited: generator, per-generator params, palette, seed and
-// mouse warp. One reducer (RULES R14), so a scene that loads from a file lands
+// nothing else. One reducer (RULES R14), so a scene that loads from a file lands
 // in one step. File formats are byte-compatible with the web Lumen.
 
 import * as React from "react";
-import { GENERATORS, getGenerator } from "../lib/generators";
+import { DEFAULT_GENERATOR, GENERATORS, findGenerator, getGenerator } from "../lib/generators";
 import { DEFAULT_PALETTE, type Palette } from "../lib/palettes";
 import { parsePortableScene, type PortableScene } from "../lib/sceneExchange";
 import { parseWorkspaceHandoff } from "../lib/workspaceExchange";
@@ -27,7 +27,6 @@ export type Studio = {
   allParams: Record<string, Record<string, number>>;
   palette: Palette;
   seed: number;
-  mouseStrength: number;
 };
 
 export type StudioAction =
@@ -35,7 +34,6 @@ export type StudioAction =
   | { type: "param"; uniform: string; value: number }
   | { type: "resetParams" }
   | { type: "seed"; seed: number }
-  | { type: "mouse"; value: number }
   | { type: "palette"; palette: Palette }
   | { type: "color"; index: number; hex: string }
   | { type: "addColor" }
@@ -45,15 +43,15 @@ export type StudioAction =
 export function studioReducer(s: Studio, a: StudioAction): Studio {
   switch (a.type) {
     case "generator":
-      return GENERATORS.some((g) => g.id === a.id) ? { ...s, generatorId: a.id } : s;
+      if (!findGenerator(a.id)) return s;
+      // composed generators get their defaults the first time they are opened
+      return s.allParams[a.id] ? { ...s, generatorId: a.id } : { ...s, generatorId: a.id, allParams: { ...s.allParams, [a.id]: defaultParams(a.id) } };
     case "param":
       return { ...s, allParams: { ...s.allParams, [s.generatorId]: { ...s.allParams[s.generatorId], [a.uniform]: a.value } } };
     case "resetParams":
       return { ...s, allParams: { ...s.allParams, [s.generatorId]: defaultParams(s.generatorId) } };
     case "seed":
       return { ...s, seed: Math.max(0, Math.min(MAX_SEED, Math.round(a.seed))) };
-    case "mouse":
-      return { ...s, mouseStrength: Math.max(0, Math.min(1, a.value)) };
     case "palette":
       return { ...s, palette: a.palette };
     case "color":
@@ -74,24 +72,22 @@ export function studioReducer(s: Studio, a: StudioAction): Studio {
         allParams: { ...s.allParams, [scene.generator]: scene.params },
         palette,
         seed: scene.seed,
-        mouseStrength: scene.mouseStrength,
       };
     }
   }
 }
 
-export function initialStudio(generatorId = "fluid", mouseStrength = 0.5): Studio {
+export function initialStudio(generatorId = DEFAULT_GENERATOR): Studio {
   return {
-    generatorId: GENERATORS.some((g) => g.id === generatorId) ? generatorId : "fluid",
-    allParams: Object.fromEntries(GENERATORS.map((g) => [g.id, defaultParams(g.id)])),
+    generatorId: findGenerator(generatorId) ? generatorId : DEFAULT_GENERATOR,
+    allParams: Object.fromEntries([...GENERATORS.map((g) => g.id), generatorId].filter((id) => findGenerator(id)).map((id) => [id, defaultParams(id)])),
     palette: DEFAULT_PALETTE,
     seed: 1000,
-    mouseStrength,
   };
 }
 
-export const useStudio = (generatorId?: string, mouseStrength?: number) =>
-  React.useReducer(studioReducer, undefined, () => initialStudio(generatorId, mouseStrength));
+export const useStudio = (generatorId?: string) =>
+  React.useReducer(studioReducer, undefined, () => initialStudio(generatorId));
 
 // ── File formats (unchanged from web Lumen) ────────────────────────────────
 
@@ -102,7 +98,8 @@ export function sceneOf(s: Studio): PortableScene {
     format: "nexis-lumen-scene",
     version: 1,
     palette: s.palette,
-    scene: { generator: s.generatorId, seed: s.seed, params: s.allParams[s.generatorId], mouseStrength: s.mouseStrength },
+    // mouseStrength stays in the format so web Lumen and Nexis still read the file. The pointer warp is gone, so it is always 0.
+    scene: { generator: s.generatorId, seed: s.seed, params: s.allParams[s.generatorId], mouseStrength: 0 },
   };
 }
 

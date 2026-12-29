@@ -586,6 +586,15 @@
   ],
   "Dark": [
     {
+      "name": "Nexis Glass",
+      "colors": [
+        "#9cc8f0",
+        "#e9eef5",
+        "#f0a089",
+        "#4f73a3"
+      ]
+    },
+    {
       "name": "Obsidian Glow",
       "colors": [
         "#0b090a",

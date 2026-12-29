@@ -6,7 +6,6 @@ export const contour: GeneratorDef = {
   id: "contour",
   name: "Contour",
   tagline: "Topographic noise lines",
-  category: "flow",
   params: [
     { key: "scale", label: "Scale", uniform: "u_scale", min: 0.5, max: 5, step: 0.05, default: 1.6 },
     { key: "levels", label: "Levels", uniform: "u_levels", min: 3, max: 24, step: 1, default: 10 },
@@ -20,7 +19,7 @@ uniform float u_thickness;
 uniform float u_speed;
 
 void main() {
-  vec2 uv = mouseWarp(uvCoord());
+  vec2 uv = uvCoord();
   vec2 so = seedOffset() * 0.01;
   float t = u_time * u_speed * 0.1;
 
