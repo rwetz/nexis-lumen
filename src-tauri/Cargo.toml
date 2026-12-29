@@ -22,3 +22,5 @@ tauri-plugin-clipboard-manager = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-deep-link = "2"
 tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+# Nexis Hub's shared look (nexis-design docs/FAMILY.md).
+nexis-family = { git = "https://github.com/rwetz/nexis-design", rev = "d3cd6d523efe8117b1bb52615506691b92a6ee28", features = ["tauri"] }

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="128" height="128" alt="Lumen logo: the frost heptagram on a dark glass tile, circled by a glacier-blue and a coral orbit ring">
+  <img src="assets/logo.svg" width="128" height="128" alt="Lumen logo: a white heptagram over folds of light from violet through pink to gold">
 </p>
 
 <h1 align="center">Lumen</h1>
